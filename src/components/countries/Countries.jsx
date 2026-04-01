@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { use } from 'react';
+import Country from './Country/Country';
 
-const Countries = () => {
+const Countries = ({countriesPromise}) => {
+    const countriesData = use(countriesPromise);
+    const countries = countriesData.countries;
+    
     return (
         <div>
-            <h3>in the countries</h3>
+            <h3>in the countries: {countries.length}</h3>
+            {
+                countries.map(country => <Country country={country}></Country>)
+            }
         </div>
     );
 };
